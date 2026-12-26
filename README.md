@@ -48,3 +48,26 @@ for metric in (:Q, :C)
         outfile="results/example_$(metric).pdf"
     )
 end
+
+## Random seeds
+
+For Figures 2c and 2d, 100 independent network realizations are
+generated for each system size using the following seeds:
+
+- Figure 2c: `1_000_000 + 1_000 * L + r`
+- Figure 2d: `2_000_000 + 1_000 * L + r`
+
+For the six disruption protocols, the seed-generation rules in
+`run_resilience_case()` are:
+
+- P1: `seed + 100_000 * L + r`
+- P2: `seed + 200_000 * L + r`
+- P3: `seed + 300_000 * L + 1_000 * round(Int, 100 * phi) + r`
+- P4: `seed + 400_000 * L + 1_000 * round(Int, 100 * phi) + r`
+- P5: `seed + 500_000 * L + 1_000 * round(Int, 100 * phi) + r`
+- P6: `seed + 100_000 * L + 1_000 * round(Int, 100 * phi) + r`
+
+Here, `seed = 1234`, `L` is the lattice size, `phi` is the initial
+coverage, and `r` is the realization index (1–100 for Figures 2c–d
+and 1–10 for disruption simulations).
+
